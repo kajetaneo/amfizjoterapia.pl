@@ -51,11 +51,12 @@ p{max-width:60ch}
 .nav__links a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.3em}
 
 /* hero */
-.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center;padding:24px var(--m) 32px;overflow:hidden}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center;padding:24px var(--m) 32px}
 .hero__media{position:relative;justify-self:end;width:100%;max-width:520px}
-.hero__text,.hero__photo{position:relative;z-index:1}
+.hero__text{position:relative;z-index:2}
+.hero__photo{position:relative;z-index:1}
 .hero__lead{font-size:20px;margin-top:40px;max-width:40ch}
-.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:40px}
+.hero__actions{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:40px}
 .hero__photo{aspect-ratio:4/5;max-height:76svh;width:100%;border-radius:999px 999px 0 0;overflow:hidden}
 .hero__photo img{object-position:50% 30%}
 
@@ -158,6 +159,30 @@ p{max-width:60ch}
   .js .shutter.is-in img{scale:1}
   }
 
+
+/* booking menu: choose a location */
+.book{position:relative;display:inline-block}
+.book>.btn{font-family:var(--sans);border:0;cursor:pointer;gap:10px;white-space:nowrap}
+.book>.btn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s var(--ease),translate .2s var(--ease)}
+.book.is-open>.btn::after{rotate:225deg;translate:0 2px}
+.book__menu{list-style:none;position:absolute;left:0;top:100%;z-index:20;min-width:240px;padding-top:8px;opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s .18s}
+.book--end .book__menu,.book--nav .book__menu{left:auto;right:0}
+.book--up .book__menu{top:auto;bottom:100%;padding:0 0 8px;translate:0 6px}
+.book__menu li{background:var(--ground)}
+.book__menu li:first-child{border-radius:20px 20px 0 0}
+.book__menu li:last-child{border-radius:0 0 20px 20px}
+.book__menu li+li{background:#F8E9DE}
+.book__menu{filter:drop-shadow(0 12px 28px rgb(89 13 34 / .18))}
+.book__menu a{display:flex;flex-direction:column;gap:2px;padding:16px 22px;color:var(--wine);text-decoration:none;border-radius:inherit;transition:background-color .15s}
+.book__menu strong{font:600 22px/1.1 var(--serif);color:var(--wine)}
+.book__menu span{font-size:14px;color:var(--ink)}
+.book__menu a:hover,.book__menu a:focus-visible{background:var(--blush)}
+.book.is-open .book__menu{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s}
+@media (hover:hover){
+  .book:hover .book__menu{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s}
+  .book:hover>.btn::after{rotate:225deg;translate:0 2px}
+}
+
 /* tablet */
 @media (max-width:1000px){
   .nav__links{display:none}
@@ -173,17 +198,21 @@ p{max-width:60ch}
 /* phone */
 @media (max-width:700px){
   body{font-size:17px}
+  h1{font-size:clamp(40px,12.4vw,52px)}
   .statement{font-size:22px}
   .card__q{font-size:24px}
   .card summary{padding:22px 20px}
   .card p{padding:0 20px 24px}
   .nav__logo{width:160px}
   .nav{gap:12px}
+  .nav .btn{padding:0 16px}
+  .book--nav .btn::after{display:none}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:24px}
   .hero__media{max-width:none}
     .hero__lead{font-size:18px;margin-top:24px}
   .hero__photo{max-height:none}
-  .hero__actions .btn{width:100%}
+  .hero__actions .book,.hero__actions .btn{width:100%}
+  .book--hero .book__menu{right:0}
   .about{padding-left:10px;padding-right:10px}
   .about__panel{padding:40px 20px}
   .accordion{flex-direction:column;height:auto}

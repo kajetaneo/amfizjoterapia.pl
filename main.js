@@ -46,6 +46,26 @@ tabs.forEach((t, i) => {
   });
 });
 
+// Booking menu: hover opens it on desktop, a tap or click toggles it anywhere
+const books = [...document.querySelectorAll('.book')];
+function setBook(b, open) {
+  b.classList.toggle('is-open', open);
+  b.querySelector('button').setAttribute('aria-expanded', open);
+}
+books.forEach((b) => {
+  b.querySelector('button').addEventListener('click', () => {
+    const open = !b.classList.contains('is-open');
+    books.forEach((o) => setBook(o, false));
+    setBook(b, open);
+  });
+  b.addEventListener('focusout', (e) => { if (!b.contains(e.relatedTarget)) setBook(b, false); });
+});
+document.addEventListener('click', (e) => { books.forEach((b) => { if (!b.contains(e.target)) setBook(b, false); }); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  books.forEach((b) => { if (b.classList.contains('is-open')) { setBook(b, false); b.querySelector('button').focus(); } });
+});
+
 // Safety net: never leave content hidden if the observer does not fire
 // (background tabs, embedded frames, old browsers).
 function showAll() {
