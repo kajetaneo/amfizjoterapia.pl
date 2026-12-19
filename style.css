@@ -9,7 +9,10 @@
   --ink:#202020;
   --serif:"Cormorant",Georgia,serif;
   --sans:"Nunito",system-ui,sans-serif;
-  --m:clamp(20px,4vw,64px);
+  --edge:clamp(20px,4vw,64px);
+  --max:1280px;
+  /* outer margin: the edge on small screens, centres a 1280px column on wide ones */
+  --m:max(var(--edge),calc((100vw - var(--max)) / 2));
   --gap:clamp(64px,7vw,112px);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -21,8 +24,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
 ul{list-style:none}
 h1,h2,h3{font-family:var(--serif);color:var(--wine);font-weight:600;letter-spacing:-.02em;line-height:1}
-h1{font-size:clamp(52px,7vw,116px)}
-h2{font-size:clamp(40px,4.6vw,72px)}
+h1{font-size:clamp(52px,7vw,92px)}
+h2{font-size:clamp(40px,4.6vw,60px)}
 h3{font-size:32px;line-height:1.1}
 p{max-width:60ch}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -69,8 +72,8 @@ p{max-width:60ch}
 .what__photo{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;position:sticky;top:110px}
 
 /* about */
-.about{padding:var(--gap) 20px 0}
-.about__panel{background:var(--wine);color:var(--ground);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);padding:clamp(40px,5vw,80px) calc(var(--m) - 20px + clamp(0px,2vw,40px));overflow:hidden}
+.about{padding:var(--gap) max(20px,calc(var(--m) - 40px)) 0}
+.about__panel{background:var(--wine);color:var(--ground);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);padding:clamp(40px,5vw,80px) calc(var(--edge) - 20px + clamp(0px,2vw,40px));overflow:hidden}
 .about h2{color:var(--ground)}
 .about h3{color:var(--blush)}
 .about__photo{margin-top:56px;width:min(100%,460px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden}
@@ -89,7 +92,7 @@ p{max-width:60ch}
 .stage:nth-child(4){background:var(--accent);color:var(--wine)}
 .stage.is-open{flex-grow:5}
 .stage__name{all:unset;cursor:pointer;position:absolute;inset:0;padding:32px;font:600 32px/1 var(--serif);display:flex;align-items:flex-end;writing-mode:vertical-rl;rotate:180deg;justify-content:flex-end}
-.stage.is-open .stage__name{writing-mode:horizontal-tb;rotate:0deg;align-items:flex-start;justify-content:flex-start;font-size:clamp(40px,4.6vw,66px);cursor:default}
+.stage.is-open .stage__name{writing-mode:horizontal-tb;rotate:0deg;align-items:flex-start;justify-content:flex-start;font-size:clamp(40px,4.6vw,60px);cursor:default}
 .stage__name:focus-visible{outline:3px solid var(--ground);outline-offset:-8px}
 .stage__body{position:absolute;left:40px;bottom:40px;width:min(40ch,80%);font-size:20px;opacity:0;visibility:hidden;transition:opacity .3s}
 .stage.is-open .stage__body{opacity:1;visibility:visible;transition-delay:.25s}
@@ -112,7 +115,7 @@ p{max-width:60ch}
 .card[open] p{color:var(--wine)}
 
 /* trainings */
-.train{display:grid;grid-template-columns:1fr 1fr;padding:var(--gap) 0 0;}
+.train{display:grid;grid-template-columns:1fr 1fr;padding:var(--gap) max(0px,calc(var(--m) - 40px)) 0}
 .train__photo{aspect-ratio:1;overflow:hidden;background:var(--blush)}
 .train__photo img{object-position:50% 40%}
 .train__text{background:var(--blush);padding:clamp(40px,5vw,88px);display:flex;flex-direction:column;justify-content:center;gap:24px}
@@ -131,7 +134,7 @@ p{max-width:60ch}
 .coupon__panel{display:grid;grid-template-columns:42% 58%;min-height:300px}
 .coupon__left{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative}
 .coupon__left::after{content:"";position:absolute;right:-3px;top:28px;bottom:28px;width:6px;background:radial-gradient(circle,var(--ground) 2.5px,#0000 3px) 0 0/6px 16px repeat-y} /* taste-skill-ignore: perforation dots */
-.coupon__left h3{color:var(--ground);font-size:clamp(40px,4.6vw,66px)}
+.coupon__left h3{color:var(--ground);font-size:clamp(40px,4.6vw,60px)}
 .coupon__left p{font-size:20px;color:var(--blush)}
 .coupon__right{padding:48px 48px 48px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .coupon__addr{font:500 32px/1.2 var(--serif)}
@@ -165,9 +168,9 @@ p{max-width:60ch}
 .book>.btn{font-family:var(--sans);border:0;cursor:pointer;gap:10px;white-space:nowrap}
 .book>.btn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s var(--ease),translate .2s var(--ease)}
 .book.is-open>.btn::after{rotate:225deg;translate:0 2px}
-.book__menu{list-style:none;position:absolute;left:0;top:100%;z-index:20;min-width:240px;padding-top:8px;opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s .18s}
+.book__menu{list-style:none;position:absolute;left:0;top:100%;z-index:20;min-width:240px;padding-top:8px;display:none}
 .book--end .book__menu,.book--nav .book__menu{left:auto;right:0}
-.book--up .book__menu{top:auto;bottom:100%;padding:0 0 8px;translate:0 6px}
+.book--up .book__menu{top:auto;bottom:100%;padding:0 0 8px}
 .book__menu li{background:var(--ground)}
 .book__menu li:first-child{border-radius:20px 20px 0 0}
 .book__menu li:last-child{border-radius:0 0 20px 20px}
@@ -177,10 +180,16 @@ p{max-width:60ch}
 .book__menu strong{font:600 22px/1.1 var(--serif);color:var(--wine)}
 .book__menu span{font-size:14px;color:var(--ink)}
 .book__menu a:hover,.book__menu a:focus-visible{background:var(--blush)}
-.book.is-open .book__menu{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s}
+.book.is-open .book__menu{display:block}
 @media (hover:hover){
-  .book:hover .book__menu{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s var(--ease),translate .18s var(--ease),visibility 0s}
+  .book:hover .book__menu{display:block}
   .book:hover>.btn::after{rotate:225deg;translate:0 2px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .book__menu{animation:menu-in .18s var(--ease)}
+  .book--up .book__menu{animation-name:menu-up}
+  @keyframes menu-in{from{opacity:0;translate:0 -6px}}
+  @keyframes menu-up{from{opacity:0;translate:0 6px}}
 }
 
 /* tablet */
